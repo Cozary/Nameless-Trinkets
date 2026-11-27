@@ -1,11 +1,10 @@
 package com.cozary.nameless_trinkets.items.trinkets;
 
+import com.cozary.nameless_trinkets.utils.TooltipUtils;
 import com.cozary.nameless_trinkets.items.subTrinket.TrinketData;
 import com.cozary.nameless_trinkets.items.subTrinket.TrinketItem;
 import com.cozary.nameless_trinkets.items.subTrinket.TrinketsStats;
 import com.cozary.nameless_trinkets.utils.CommonUtils;
-import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
@@ -61,13 +60,14 @@ public class CrackedCrownBase extends TrinketItem<CrackedCrownBase.Stats> {
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> tooltip, TooltipFlag flag) {
         Stats config = INSTANCE.getTrinketConfig();
         if (!config.isEnable) {
-            tooltip.accept(Component.translatable("tooltip.nameless_trinkets.isDisabled").withStyle(ChatFormatting.RED));
+            TooltipUtils.appendDisabled(tooltip);
             return;
         }
 
-        tooltip.accept(Component.translatable("tooltip.nameless_trinkets.cracked_crown_lore").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));
+        TooltipUtils.appendLore(tooltip, "tooltip.nameless_trinkets.cracked_crown_lore");
+        TooltipUtils.appendSpacer(tooltip);
 
-        if (Minecraft.getInstance().hasShiftDown()) {
+        if (TooltipUtils.isShiftDown()) {
             Map<String, Double> stats = new HashMap<>();
             stats.put("Max Health", config.percentageExtraMaxHealth);
             stats.put("Movement Speed", config.percentageExtraSpeed);
@@ -86,12 +86,11 @@ public class CrackedCrownBase extends TrinketItem<CrackedCrownBase.Stats> {
 
             for (Map.Entry<String, Double> entry : stats.entrySet()) {
                 if (entry.getValue() > 0) {
-                    tooltip.accept(Component.translatable(entry.getKey()).append(" +" + entry.getValue() + "%").withStyle(ChatFormatting.GOLD));
+                    TooltipUtils.appendAttribute(tooltip, entry.getKey(), "+" + entry.getValue() + "%");
                 }
             }
-
         } else {
-            tooltip.accept(Component.translatable("tooltip.nameless_trinkets.hold_shift"));
+            TooltipUtils.appendShift(tooltip);
         }
     }
 
