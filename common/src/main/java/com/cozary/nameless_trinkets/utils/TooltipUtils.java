@@ -67,7 +67,7 @@ public final class TooltipUtils {
     }
 
     public static boolean isCtrlDown() {
-        return InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), InputConstants.KEY_LCONTROL);
+        return InputConstants.isKeyDown(InputConstants.KEY_LCONTROL);
     }
 
     public static void appendSpacer(Consumer<Component> tooltip) {
