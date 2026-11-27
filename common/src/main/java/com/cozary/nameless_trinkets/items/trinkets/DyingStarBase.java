@@ -1,12 +1,11 @@
 package com.cozary.nameless_trinkets.items.trinkets;
 
+import com.cozary.nameless_trinkets.utils.TooltipUtils;
 import com.cozary.nameless_trinkets.init.ModDataComponents;
 import com.cozary.nameless_trinkets.items.subTrinket.TrinketData;
 import com.cozary.nameless_trinkets.items.subTrinket.TrinketItem;
 import com.cozary.nameless_trinkets.items.subTrinket.TrinketsStats;
-import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.chat.Component;
@@ -88,70 +87,50 @@ public class DyingStarBase extends TrinketItem<DyingStarBase.Stats> {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> tooltip, TooltipFlag flag) {
         Stats config = DyingStarBase.INSTANCE.getTrinketConfig();
-
         if (!config.isEnable) {
-            tooltip.accept(Component.translatable("tooltip.nameless_trinkets.isDisabled").withStyle(ChatFormatting.RED));
-        } else {
-            tooltip.accept(Component.translatable("tooltip.nameless_trinkets.dying_star_lore").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));
-            if (Minecraft.getInstance().hasShiftDown()) {
-                if (Minecraft.getInstance().player.tickCount % 5 == 0) {
-                    tooltip.accept(Component.translatable("tooltip.nameless_trinkets.dying_star_1").withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC));
-                } else {
-                    tooltip.accept(Component.translatable("tooltip.nameless_trinkets.dying_star_1").withStyle(ChatFormatting.GOLD, ChatFormatting.OBFUSCATED));
+            TooltipUtils.appendDisabled(tooltip);
+            return;
+        }
 
+        TooltipUtils.appendLore(tooltip, "tooltip.nameless_trinkets.dying_star_lore");
+        TooltipUtils.appendSpacer(tooltip);
+
+        if (TooltipUtils.isShiftDown()) {
+            TooltipUtils.appendFlickeringEffect(tooltip, "tooltip.nameless_trinkets.dying_star_1");
+        } else if (TooltipUtils.isCtrlDown()) {
+            Map<String, Float> stats = new HashMap<>();
+            stats.put("Max Health", stack.getOrDefault(ModDataComponents.DYING_STAR_MAX_HEALTH.get(), 0.0f));
+            stats.put("Movement Speed", stack.getOrDefault(ModDataComponents.DYING_STAR_MOVEMENT_SPEED.get(), 0.0f));
+            stats.put("Flying Speed", stack.getOrDefault(ModDataComponents.DYING_STAR_FLYING_SPEED.get(), 0.0f));
+            stats.put("Attack Damage", stack.getOrDefault(ModDataComponents.DYING_STAR_ATTACK_DAMAGE.get(), 0.0f));
+            stats.put("Armor", stack.getOrDefault(ModDataComponents.DYING_STAR_ARMOR.get(), 0.0f));
+            stats.put("Attack Speed", stack.getOrDefault(ModDataComponents.DYING_STAR_ATTACK_SPEED.get(), 0.0f));
+            stats.put("Armor Toughness", stack.getOrDefault(ModDataComponents.DYING_STAR_ARMOR_TOUGHNESS.get(), 0.0f));
+            stats.put("Attack Knockback", stack.getOrDefault(ModDataComponents.DYING_STAR_ATTACK_KNOCKBACK.get(), 0.0f));
+            stats.put("Knockback Resistance", stack.getOrDefault(ModDataComponents.DYING_STAR_KNOCKBACK_RESISTANCE.get(), 0.0f));
+            stats.put("Luck", stack.getOrDefault(ModDataComponents.DYING_STAR_LUCK.get(), 0.0f));
+            stats.put("Swim Speed", stack.getOrDefault(ModDataComponents.DYING_STAR_WATER_MOVEMENT_EFFICIENCY.get(), 0.0f));
+            stats.put("Block Reach", stack.getOrDefault(ModDataComponents.DYING_STAR_BLOCK_INTERACTION_RANGE.get(), 0.0f));
+            stats.put("Entity Reach", stack.getOrDefault(ModDataComponents.DYING_STAR_ENTITY_INTERACTION_RANGE.get(), 0.0f));
+            stats.put("Step Height Addition", stack.getOrDefault(ModDataComponents.DYING_STAR_SNEAKING_SPEED.get(), 0.0f));
+            stats.put("Block Break Speed", stack.getOrDefault(ModDataComponents.DYING_STAR_BLOCK_BREAK_SPEED.get(), 0.0f));
+            stats.put("Explosion Knockback Resistance", stack.getOrDefault(ModDataComponents.DYING_STAR_EXPLOSION_KNOCKBACK_RESISTANCE.get(), 0.0f));
+            stats.put("Fall Damage Multiplier", stack.getOrDefault(ModDataComponents.DYING_STAR_FALL_DAMAGE_MULTIPLIER.get(), 0.0f));
+            stats.put("Mining Efficiency", stack.getOrDefault(ModDataComponents.DYING_STAR_MINING_EFFICIENCY.get(), 0.0f));
+            stats.put("Oxygen Bonus", stack.getOrDefault(ModDataComponents.DYING_STAR_OXYGEN_BONUS.get(), 0.0f));
+            stats.put("Sneaking Speed", stack.getOrDefault(ModDataComponents.DYING_STAR_SNEAKING_SPEED.get(), 0.0f));
+            stats.put("Submerged Mining Speed", stack.getOrDefault(ModDataComponents.DYING_STAR_SUBMERGED_MINING_SPEED.get(), 0.0f));
+            stats.put("Sweeping Damage Ratio", stack.getOrDefault(ModDataComponents.DYING_STAR_SWEEPING_DAMAGE_RATIO.get(), 0.0f));
+            stats.put("Water Movement Efficiency", stack.getOrDefault(ModDataComponents.DYING_STAR_WATER_MOVEMENT_EFFICIENCY.get(), 0.0f));
+
+            for (Map.Entry<String, Float> entry : stats.entrySet()) {
+                if (entry.getValue() > 0.0f) {
+                    TooltipUtils.appendAttribute(tooltip, entry.getKey(), "+" + String.format("%.2f", entry.getValue()));
                 }
-            } else if (InputConstants.isKeyDown(InputConstants.KEY_LCONTROL)) {
-                Map<String, Float> stats = new HashMap<>();
-                stats.put("Max Health: +", stack.getOrDefault(ModDataComponents.DYING_STAR_MAX_HEALTH.get(), 0.0f));
-                stats.put("Movement Speed: +",
-                        stack.getOrDefault(ModDataComponents.DYING_STAR_MOVEMENT_SPEED.get(), 0.0f));
-                stats.put("Flying Speed: +", stack.getOrDefault(ModDataComponents.DYING_STAR_FLYING_SPEED.get(), 0.0f));
-                stats.put("Attack Damage: +",
-                        stack.getOrDefault(ModDataComponents.DYING_STAR_ATTACK_DAMAGE.get(), 0.0f));
-                stats.put("Armor: +", stack.getOrDefault(ModDataComponents.DYING_STAR_ARMOR.get(), 0.0f));
-                stats.put("Attack Speed: +", stack.getOrDefault(ModDataComponents.DYING_STAR_ATTACK_SPEED.get(), 0.0f));
-                stats.put("Armor Toughness: +",
-                        stack.getOrDefault(ModDataComponents.DYING_STAR_ARMOR_TOUGHNESS.get(), 0.0f));
-                stats.put("Attack Knockback: +",
-                        stack.getOrDefault(ModDataComponents.DYING_STAR_ATTACK_KNOCKBACK.get(), 0.0f));
-                stats.put("Knockback Resistance: +",
-                        stack.getOrDefault(ModDataComponents.DYING_STAR_KNOCKBACK_RESISTANCE.get(), 0.0f));
-                stats.put("Luck: +", stack.getOrDefault(ModDataComponents.DYING_STAR_LUCK.get(), 0.0f));
-                stats.put("Swim Speed: +",
-                        stack.getOrDefault(ModDataComponents.DYING_STAR_WATER_MOVEMENT_EFFICIENCY.get(), 0.0f));
-                stats.put("Block Reach: +",
-                        stack.getOrDefault(ModDataComponents.DYING_STAR_BLOCK_INTERACTION_RANGE.get(), 0.0f));
-                stats.put("Entity Reach: +",
-                        stack.getOrDefault(ModDataComponents.DYING_STAR_ENTITY_INTERACTION_RANGE.get(), 0.0f));
-                stats.put("Step Height Addition: +",
-                        stack.getOrDefault(ModDataComponents.DYING_STAR_SNEAKING_SPEED.get(), 0.0f));
-                stats.put("Block Break Speed: +",
-                        stack.getOrDefault(ModDataComponents.DYING_STAR_BLOCK_BREAK_SPEED.get(), 0.0f));
-                stats.put("Explosion Knockback Resistance: +",
-                        stack.getOrDefault(ModDataComponents.DYING_STAR_EXPLOSION_KNOCKBACK_RESISTANCE.get(), 0.0f));
-                stats.put("Fall Damage Multiplier: +",
-                        stack.getOrDefault(ModDataComponents.DYING_STAR_FALL_DAMAGE_MULTIPLIER.get(), 0.0f));
-                stats.put("Mining Efficiency: +",
-                        stack.getOrDefault(ModDataComponents.DYING_STAR_MINING_EFFICIENCY.get(), 0.0f));
-                stats.put("Oxygen Bonus: +", stack.getOrDefault(ModDataComponents.DYING_STAR_OXYGEN_BONUS.get(), 0.0f));
-                stats.put("Sneaking Speed: +",
-                        stack.getOrDefault(ModDataComponents.DYING_STAR_SNEAKING_SPEED.get(), 0.0f));
-                stats.put("Submerged Mining Speed: +",
-                        stack.getOrDefault(ModDataComponents.DYING_STAR_SUBMERGED_MINING_SPEED.get(), 0.0f));
-                stats.put("Sweeping Damage Ratio: +",
-                        stack.getOrDefault(ModDataComponents.DYING_STAR_SWEEPING_DAMAGE_RATIO.get(), 0.0f));
-                stats.put("Water Movement Efficiency: +",
-                        stack.getOrDefault(ModDataComponents.DYING_STAR_WATER_MOVEMENT_EFFICIENCY.get(), 0.0f));
-
-                for (Map.Entry<String, Float> entry : stats.entrySet()) {
-
-                    tooltip.accept(Component.translatable(entry.getKey() + entry.getValue()).withStyle(ChatFormatting.GOLD));
-
-                }
-            } else {
-                tooltip.accept(Component.translatable("tooltip.nameless_trinkets.hold_shift"));
-                tooltip.accept(Component.translatable("tooltip.nameless_trinkets.hold_ctrl_l"));
             }
+        } else {
+            TooltipUtils.appendShift(tooltip);
+            TooltipUtils.appendCtrl(tooltip);
         }
     }
 

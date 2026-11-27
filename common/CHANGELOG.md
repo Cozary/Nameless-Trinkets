@@ -5,11 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Fabric 1.0.0 - NeoForge Curios 1.0.0 - NeoForge Trinkets 1.0.0] - 2026-11-10
+## [Fabric 1.4.0-beta.1 - NeoForge Curios 1.4.0-beta.1 - NeoForge Trinkets 1.2.0-beta.1] - 2026-11-27
 
 ### Changed
 
-- Ported to Minecraft 26.3 (NeoForge & Fabric).
+- Redesigned trinket tooltips with color coded formatting and improved readability.
+- Updated [Experience Battery] tooltip to display the configured bonus percentage.
+
+### Fixed
+
+- Fixed [Nelumbo] not showing the disabled message in its tooltip when disabled in config.
 
 ## [Fabric 1.3.1 - NeoForge Curios 1.3.1 - NeoForge Trinkets 1.1.1] - 2026-10-28
 

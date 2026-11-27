@@ -47,7 +47,7 @@ loom {
 publishMods {
     file = tasks.named("jar").flatMap { it.archiveFile }
     changelog = getLatestChangelog()
-    type = STABLE
+    type = BETA
     modLoaders.add("fabric")
     displayName = "${mod_name}-fabric-${minecraft_version}-${version_fabric}"
     dryRun = dry_run.toBoolean()
