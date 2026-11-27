@@ -56,7 +56,7 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 publishMods {
     file = jar.archiveFile
     changelog = getLatestChangelog()
-    type = STABLE
+    type = BETA
     modLoaders.add("neoforge")
     displayName = "${mod_name}-neoforge-trinkets-${minecraft_version}-${version_neoforge_trinkets}"
     dryRun = dry_run.toBoolean()

@@ -1,11 +1,10 @@
 package com.cozary.nameless_trinkets.items.trinkets;
 
+import com.cozary.nameless_trinkets.utils.TooltipUtils;
 import com.cozary.nameless_trinkets.init.ModDataComponents;
 import com.cozary.nameless_trinkets.items.subTrinket.TrinketData;
 import com.cozary.nameless_trinkets.items.subTrinket.TrinketItem;
 import com.cozary.nameless_trinkets.items.subTrinket.TrinketsStats;
-import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -25,16 +24,19 @@ public class WoundbearerBase extends TrinketItem<WoundbearerBase.Stats> {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> tooltip, TooltipFlag flag) {
         Stats config = WoundbearerBase.INSTANCE.getTrinketConfig();
-
         if (!config.isEnable) {
-            tooltip.accept(Component.translatable("tooltip.nameless_trinkets.isDisabled").withStyle(ChatFormatting.RED));
+            TooltipUtils.appendDisabled(tooltip);
+            return;
+        }
+
+        TooltipUtils.appendLore(tooltip, "tooltip.nameless_trinkets.woundbearer_lore");
+        TooltipUtils.appendSpacer(tooltip);
+
+        if (TooltipUtils.isShiftDown()) {
+            String currentDamage = String.format("%.2f", stack.getOrDefault(ModDataComponents.WOUNDBEARER_DAMAGE.get(), 0).floatValue());
+            TooltipUtils.appendEffect(tooltip, "tooltip.nameless_trinkets.woundbearer_1", currentDamage);
         } else {
-            tooltip.accept(Component.translatable("tooltip.nameless_trinkets.woundbearer_lore").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));
-            if (Minecraft.getInstance().hasShiftDown()) {
-                tooltip.accept(Component.translatable("tooltip.nameless_trinkets.woundbearer_1", String.format("%.2f", stack.getOrDefault(ModDataComponents.WOUNDBEARER_DAMAGE.get(), 0).floatValue())).withStyle(ChatFormatting.GOLD));
-            } else {
-                tooltip.accept(Component.translatable("tooltip.nameless_trinkets.hold_shift"));
-            }
+            TooltipUtils.appendShift(tooltip);
         }
     }
 

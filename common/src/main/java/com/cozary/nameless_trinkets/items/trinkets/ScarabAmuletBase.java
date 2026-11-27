@@ -1,10 +1,9 @@
 package com.cozary.nameless_trinkets.items.trinkets;
 
+import com.cozary.nameless_trinkets.utils.TooltipUtils;
 import com.cozary.nameless_trinkets.items.subTrinket.TrinketData;
 import com.cozary.nameless_trinkets.items.subTrinket.TrinketItem;
 import com.cozary.nameless_trinkets.items.subTrinket.TrinketsStats;
-import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
@@ -27,16 +26,19 @@ public class ScarabAmuletBase extends TrinketItem<ScarabAmuletBase.Stats> {
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> tooltip, TooltipFlag flag) {
         Stats config = ScarabAmuletBase.INSTANCE.getTrinketConfig();
         if (!config.isEnable) {
-            tooltip.accept(Component.translatable("tooltip.nameless_trinkets.isDisabled").withStyle(ChatFormatting.RED));
+            TooltipUtils.appendDisabled(tooltip);
+            return;
+        }
+
+        TooltipUtils.appendLore(tooltip, "tooltip.nameless_trinkets.scarab_amulet_lore");
+        TooltipUtils.appendSpacer(tooltip);
+
+        if (TooltipUtils.isShiftDown()) {
+            TooltipUtils.appendEffect(tooltip, "tooltip.nameless_trinkets.scarab_amulet_1", config.speedMultiplierPercentage + "%");
+            TooltipUtils.appendEffect(tooltip, "tooltip.nameless_trinkets.scarab_amulet_2");
         } else {
-            tooltip.accept(Component.translatable("tooltip.nameless_trinkets.scarab_amulet_lore").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));
-            if (Minecraft.getInstance().hasShiftDown()) {
-                tooltip.accept(Component.translatable("tooltip.nameless_trinkets.scarab_amulet_1", config.speedMultiplierPercentage + "%").withStyle(ChatFormatting.GOLD));
-                tooltip.accept(Component.translatable("tooltip.nameless_trinkets.scarab_amulet_2").withStyle(ChatFormatting.GOLD));
-            } else {
-                tooltip.accept(Component.translatable("tooltip.nameless_trinkets.hold_shift"));
-                tooltip.accept(Component.translatable(ChatFormatting.GRAY + "Suggested By: AzrouStone"));
-            }
+            TooltipUtils.appendShift(tooltip);
+            tooltip.accept(Component.literal("Suggested By: AzrouStone").withStyle(TooltipUtils.HINT));
         }
     }
 

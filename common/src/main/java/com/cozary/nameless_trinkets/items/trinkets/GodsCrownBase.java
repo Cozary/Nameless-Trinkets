@@ -1,11 +1,10 @@
 package com.cozary.nameless_trinkets.items.trinkets;
 
+import com.cozary.nameless_trinkets.utils.TooltipUtils;
 import com.cozary.nameless_trinkets.items.subTrinket.TrinketData;
 import com.cozary.nameless_trinkets.items.subTrinket.TrinketItem;
 import com.cozary.nameless_trinkets.items.subTrinket.TrinketsStats;
 import com.cozary.nameless_trinkets.utils.CommonUtils;
-import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
@@ -62,36 +61,37 @@ public class GodsCrownBase extends TrinketItem<GodsCrownBase.Stats> {
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> tooltip, TooltipFlag flag) {
         Stats config = GodsCrownBase.INSTANCE.getTrinketConfig();
         if (!config.isEnable) {
-            tooltip.accept(Component.translatable("tooltip.nameless_trinkets.isDisabled").withStyle(ChatFormatting.RED));
-        } else {
-            tooltip.accept(Component.translatable("tooltip.nameless_trinkets.gods_crown_lore").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));
+            TooltipUtils.appendDisabled(tooltip);
+            return;
+        }
 
-            if (Minecraft.getInstance().hasShiftDown()) {
-                Map<String, Double> stats = new HashMap<>();
-                stats.put("Max Health", config.percentageExtraMaxHealth);
-                stats.put("Movement Speed", config.percentageExtraSpeed);
-                stats.put("Flying Speed", config.percentageExtraFlySpeed);
-                stats.put("Attack Damage", config.percentageExtraAttack);
-                stats.put("Armor", config.percentageExtraArmor);
-                stats.put("Attack Speed", config.percentageExtraAttackSpeed);
-                stats.put("Armor Toughness", config.percentageExtraArmorToughness);
-                stats.put("Attack Knockback", config.percentageExtraAttackKnockback);
-                stats.put("Knockback Resistance", config.percentageExtraKnockbackResistance);
-                stats.put("Luck", config.percentageExtraLuck);
-                stats.put("Swim Speed", config.percentageExtraSwimSpeed);
-                stats.put("Block Reach", config.percentageExtraBlockReach);
-                stats.put("Entity Reach", config.percentageExtraEntityReach);
-                stats.put("Step Height Addition", config.percentageExtraStepHeightAddition);
+        TooltipUtils.appendLore(tooltip, "tooltip.nameless_trinkets.gods_crown_lore");
+        TooltipUtils.appendSpacer(tooltip);
 
-                for (Map.Entry<String, Double> entry : stats.entrySet()) {
-                    if (entry.getValue() > 0) {
-                        tooltip.accept(Component.translatable(entry.getKey()).append(" +" + entry.getValue() + "%").withStyle(ChatFormatting.GOLD));
-                    }
+        if (TooltipUtils.isShiftDown()) {
+            Map<String, Double> stats = new HashMap<>();
+            stats.put("Max Health", config.percentageExtraMaxHealth);
+            stats.put("Movement Speed", config.percentageExtraSpeed);
+            stats.put("Flying Speed", config.percentageExtraFlySpeed);
+            stats.put("Attack Damage", config.percentageExtraAttack);
+            stats.put("Armor", config.percentageExtraArmor);
+            stats.put("Attack Speed", config.percentageExtraAttackSpeed);
+            stats.put("Armor Toughness", config.percentageExtraArmorToughness);
+            stats.put("Attack Knockback", config.percentageExtraAttackKnockback);
+            stats.put("Knockback Resistance", config.percentageExtraKnockbackResistance);
+            stats.put("Luck", config.percentageExtraLuck);
+            stats.put("Swim Speed", config.percentageExtraSwimSpeed);
+            stats.put("Block Reach", config.percentageExtraBlockReach);
+            stats.put("Entity Reach", config.percentageExtraEntityReach);
+            stats.put("Step Height Addition", config.percentageExtraStepHeightAddition);
+
+            for (Map.Entry<String, Double> entry : stats.entrySet()) {
+                if (entry.getValue() > 0) {
+                    TooltipUtils.appendAttribute(tooltip, entry.getKey(), "+" + entry.getValue() + "%");
                 }
-
-            } else {
-                tooltip.accept(Component.translatable("tooltip.nameless_trinkets.hold_shift"));
             }
+        } else {
+            TooltipUtils.appendShift(tooltip);
         }
     }
 

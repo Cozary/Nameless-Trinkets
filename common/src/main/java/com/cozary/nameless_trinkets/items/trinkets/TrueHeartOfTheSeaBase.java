@@ -1,10 +1,9 @@
 package com.cozary.nameless_trinkets.items.trinkets;
 
+import com.cozary.nameless_trinkets.utils.TooltipUtils;
 import com.cozary.nameless_trinkets.items.subTrinket.TrinketData;
 import com.cozary.nameless_trinkets.items.subTrinket.TrinketItem;
 import com.cozary.nameless_trinkets.items.subTrinket.TrinketsStats;
-import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -25,17 +24,20 @@ public class TrueHeartOfTheSeaBase extends TrinketItem<TrueHeartOfTheSeaBase.Sta
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> tooltip, TooltipFlag flag) {
         Stats config = TrueHeartOfTheSeaBase.INSTANCE.getTrinketConfig();
         if (!config.isEnable) {
-            tooltip.accept(Component.translatable("tooltip.nameless_trinkets.isDisabled").withStyle(ChatFormatting.RED));
+            TooltipUtils.appendDisabled(tooltip);
+            return;
+        }
+
+        TooltipUtils.appendLore(tooltip, "tooltip.nameless_trinkets.true_heart_of_the_sea_lore");
+        TooltipUtils.appendSpacer(tooltip);
+
+        if (TooltipUtils.isShiftDown()) {
+            TooltipUtils.appendEffect(tooltip, "tooltip.nameless_trinkets.true_heart_of_the_sea_1", config.swimSpeedMultiplierPercentage + "%");
+            TooltipUtils.appendEffect(tooltip, "tooltip.nameless_trinkets.true_heart_of_the_sea_2");
+            TooltipUtils.appendDrawback(tooltip, "tooltip.nameless_trinkets.true_heart_of_the_sea_3");
+            TooltipUtils.appendEffect(tooltip, "tooltip.nameless_trinkets.true_heart_of_the_sea_4", config.miningUnderwaterSpeedPercentage + "%");
         } else {
-            tooltip.accept(Component.translatable("tooltip.nameless_trinkets.true_heart_of_the_sea_lore").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));
-            if (Minecraft.getInstance().hasShiftDown()) {
-                tooltip.accept(Component.translatable("tooltip.nameless_trinkets.true_heart_of_the_sea_1", config.swimSpeedMultiplierPercentage + "%").withStyle(ChatFormatting.GOLD));
-                tooltip.accept(Component.translatable("tooltip.nameless_trinkets.true_heart_of_the_sea_2").withStyle(ChatFormatting.GOLD));
-                tooltip.accept(Component.translatable("tooltip.nameless_trinkets.true_heart_of_the_sea_3").withStyle(ChatFormatting.GOLD));
-                tooltip.accept(Component.translatable("tooltip.nameless_trinkets.true_heart_of_the_sea_4", config.miningUnderwaterSpeedPercentage + "%").withStyle(ChatFormatting.GOLD));
-            } else {
-                tooltip.accept(Component.translatable("tooltip.nameless_trinkets.hold_shift"));
-            }
+            TooltipUtils.appendShift(tooltip);
         }
     }
 
